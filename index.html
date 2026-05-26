@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Aprende Balonmano!</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;background:#fff8f0;color:#1a1a2e;overflow-x:hidden;font-size:18px}
+h1,h2,h3{font-family:'Baloo 2',sans-serif}
+
+/* KEYFRAMES */
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes pop{0%{transform:scale(0) rotate(-15deg);opacity:0}70%{transform:scale(1.15) rotate(3deg)}100%{transform:scale(1);opacity:1}}
+@keyframes slideUp{from{transform:translateY(50px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes rainbow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes floatBall{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-25px) rotate(180deg)}}
+@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(90px) rotate(720deg);opacity:0}}
+@keyframes strobe{0%,100%{opacity:1}50%{opacity:0.6}}
+@keyframes heartbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.25)}28%{transform:scale(1)}42%{transform:scale(1.15)}70%{transform:scale(1)}}
+@keyframes slideRight{from{transform:translateX(-30px);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes glow{0%,100%{box-shadow:0 0 20px 4px #ff6b35aa}50%{box-shadow:0 0 40px 10px #ffd60aaa}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* HERO */
+.hero{
+  background:linear-gradient(135deg,#ff6b35,#ff006e,#8338ec,#3a86ff,#06d6a0);
+  background-size:400% 400%;
+  animation:rainbow 6s ease infinite;
+  padding:70px 20px 110px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  clip-path:ellipse(110% 88% at 50% 0%);
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 20% 40%,rgba(255,255,255,0.18),transparent 55%),
+             radial-gradient(circle at 80% 70%,rgba(255,255,255,0.12),transparent 45%);
+}
+.mascota{
+  font-size:8rem;display:block;
+  animation:bounce 2s ease-in-out infinite;
+  cursor:pointer;position:relative;z-index:2;
+  filter:drop-shadow(0 12px 24px rgba(0,0,0,0.25));
+  transition:filter .2s;
+}
+.mascota:hover{animation:wiggle .4s ease-in-out infinite;filter:drop-shadow(0 18px 36px rgba(0,0,0,0.4))}
+.hero h1{
+  font-size:clamp(2.8rem,9vw,5.5rem);
+  color:#fff;
+  text-shadow:4px 4px 0 rgba(0,0,0,0.18),0 0 50px rgba(255,255,255,0.4);
+  position:relative;z-index:2;line-height:1;margin-top:8px;
+}
+.hero-badge{
+  display:inline-block;
+  background:#fff;
+  color:#8338ec;
+  font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1.1rem;
+  padding:10px 32px;border-radius:50px;margin-top:18px;
+  animation:pop .8s .5s both;
+  box-shadow:0 6px 24px rgba(0,0,0,0.18);
+}
+
+/* FLOATING BALLS BG */
+.balls-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.balls-bg span{
+  position:absolute;font-size:1.8rem;opacity:.18;
+  animation:floatBall 5s ease-in-out infinite;
+}
+
+/* CONFETTI */
+.confetti-box{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}
+.cp{position:absolute;top:-10px;animation:confettiFall 1.1s ease-in forwards}
+
+/* BURBUJA */
+.burbuja-section{max-width:720px;margin:-45px auto 0;padding:0 20px 40px;position:relative;z-index:2;animation:slideUp .7s .2s both}
+.burbuja{
+  background:#fff;border-radius:30px;padding:28px 32px;
+  box-shadow:0 12px 48px rgba(131,56,236,.18);
+  border:4px solid #8338ec;position:relative;
+  transition:transform .3s,box-shadow .3s;cursor:default;
+}
+.burbuja:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 24px 64px rgba(131,56,236,.28)}
+.burbuja::before{
+  content:'🦁';font-size:3.8rem;
+  position:absolute;top:-46px;left:28px;
+  animation:wiggle 3s ease-in-out infinite;
+  filter:drop-shadow(2px 4px 10px rgba(0,0,0,.18));
+}
+.burbuja p{font-size:1.15rem;line-height:1.65;margin-top:8px}
+.burbuja strong{color:#ff006e}
+
+/* SECTIONS */
+.seccion{max-width:920px;margin:0 auto;padding:10px 20px 50px;animation:slideUp .6s both}
+.seccion-titulo{
+  font-size:clamp(1.9rem,5vw,2.7rem);
+  margin-bottom:28px;text-align:center;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  color:#1a1a2e;
+}
+
+/* SEPARADORES */
+.sep{text-align:center;font-size:2rem;margin:8px 0 36px;letter-spacing:12px;opacity:.55}
+
+/* IDEA CENTRAL */
+.idea-central{
+  background:linear-gradient(135deg,#8338ec,#3a86ff);
+  border-radius:32px;padding:56px 30px;text-align:center;
+  color:#fff;position:relative;overflow:hidden;cursor:pointer;
+  transition:transform .3s,box-shadow .3s;
+  box-shadow:0 12px 48px rgba(131,56,236,.38);
+  animation:glow 3s infinite;
+}
+.idea-central:hover{transform:translateY(-10px) scale(1.03);box-shadow:0 30px 70px rgba(131,56,236,.5)}
+.gol-text{
+  font-family:'Baloo 2',sans-serif;font-size:clamp(6rem,20vw,11rem);
+  font-weight:800;color:#ffd60a;
+  text-shadow:6px 6px 0 rgba(0,0,0,.2);
+  line-height:1;display:inline-block;
+  transition:transform .4s;
+}
+.idea-central:hover .gol-text{animation:spin 1s linear infinite}
+.idea-central p{font-size:1.35rem;margin-top:12px;opacity:.92}
+
+/* DATOS GRID */
+.datos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:20px}
+.dato-card{
+  border-radius:26px;padding:34px 22px;text-align:center;
+  cursor:pointer;position:relative;overflow:hidden;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;
+  box-shadow:0 6px 28px rgba(0,0,0,.1);
+}
+.dato-card:nth-child(1){background:linear-gradient(135deg,#ff6b35,#ff006e)}
+.dato-card:nth-child(2){background:linear-gradient(135deg,#3a86ff,#8338ec)}
+.dato-card:nth-child(3){background:linear-gradient(135deg,#06d6a0,#118ab2)}
+.dato-card:nth-child(4){background:linear-gradient(135deg,#ffd60a,#fb5607)}
+.dato-card:hover{transform:translateY(-12px) scale(1.05) rotate(-1.5deg);box-shadow:0 24px 56px rgba(0,0,0,.2)}
+.dato-card:hover .dato-emoji{animation:heartbeat .5s ease-in-out infinite}
+.dato-emoji{font-size:3.8rem;display:block;margin-bottom:12px;transition:transform .3s}
+.dato-numero{font-family:'Baloo 2',sans-serif;font-size:3.2rem;font-weight:800;color:#fff;line-height:1;text-shadow:2px 2px 6px rgba(0,0,0,.2)}
+.dato-desc{font-size:.95rem;color:rgba(255,255,255,.9);margin-top:6px;font-weight:700}
+.dato-card::after{
+  content:'✨';position:absolute;top:10px;right:14px;font-size:1.3rem;
+  opacity:0;transition:opacity .3s,transform .3s;transform:scale(0);
+}
+.dato-card:hover::after{opacity:1;transform:scale(1) rotate(20deg)}
+
+/* PASOS */
+.pasos-lista{display:flex;flex-direction:column;gap:18px}
+.paso{
+  display:flex;align-items:center;gap:22px;
+  border-radius:22px;padding:24px 30px;
+  cursor:pointer;overflow:hidden;position:relative;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;
+  box-shadow:0 4px 22px rgba(0,0,0,.09);
+}
+.paso:nth-child(1){background:linear-gradient(135deg,#fff0f3,#ffe5ee);border-left:7px solid #ff006e}
+.paso:nth-child(2){background:linear-gradient(135deg,#f0f4ff,#e6edff);border-left:7px solid #3a86ff}
+.paso:nth-child(3){background:linear-gradient(135deg,#f0fff8,#dcfff2);border-left:7px solid #06d6a0}
+.paso:hover{transform:translateX(14px);box-shadow:0 12px 42px rgba(0,0,0,.15)}
+.paso:hover .paso-num{animation:bounce .4s ease-in-out infinite}
+.paso-num{
+  font-family:'Baloo 2',sans-serif;font-size:2.6rem;font-weight:800;
+  color:#fff;width:62px;height:62px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:transform .3s;
+}
+.paso:nth-child(1) .paso-num{background:linear-gradient(135deg,#ff006e,#ff6b35)}
+.paso:nth-child(2) .paso-num{background:linear-gradient(135deg,#3a86ff,#8338ec)}
+.paso:nth-child(3) .paso-num{background:linear-gradient(135deg,#06d6a0,#118ab2)}
+.paso-contenido h3{font-size:1.22rem;color:#1a1a2e;margin-bottom:4px}
+.paso-contenido p{font-size:.95rem;color:#444}
+.paso-emoji{font-size:2.2rem;margin-left:auto;transition:transform .3s}
+.paso:hover .paso-emoji{transform:scale(1.5) rotate(20deg)}
+
+/* CAMPO */
+.campo-wrapper{
+  background:#fff;border-radius:32px;padding:30px;
+  box-shadow:0 8px 42px rgba(0,0,0,.1);cursor:pointer;
+  transition:transform .3s,box-shadow .3s;
+  border:4px solid #3a86ff;
+}
+.campo-wrapper:hover{transform:translateY(-8px) scale(1.01);box-shadow:0 24px 64px rgba(58,134,255,.25)}
+.campo-svg{width:100%;max-width:620px;display:block;margin:0 auto}
+.campo-caption{text-align:center;margin-top:14px;font-size:.9rem;color:#888}
+
+/* PORTERO */
+.portero-card{
+  background:linear-gradient(135deg,#1a1a6e,#3a86ff,#06d6a0);
+  background-size:300% 300%;animation:rainbow 5s ease infinite;
+  border-radius:32px;padding:42px 32px;color:#fff;
+  display:flex;align-items:center;gap:32px;
+  box-shadow:0 12px 48px rgba(58,134,255,.35);
+  cursor:pointer;transition:transform .3s,box-shadow .3s;flex-wrap:wrap;
+}
+.portero-card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 28px 70px rgba(58,134,255,.5)}
+.portero-card:hover .portero-emoji{animation:wiggle .3s ease-in-out infinite}
+.portero-emoji{font-size:5.5rem;flex-shrink:0;transition:transform .3s}
+.portero-info h3{font-family:'Baloo 2',sans-serif;font-size:2rem;margin-bottom:10px}
+.portero-info p{font-size:1rem;opacity:.92;line-height:1.65}
+.portero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.tag{
+  background:rgba(255,255,255,.22);border-radius:50px;
+  padding:5px 16px;font-size:.88rem;font-weight:700;
+  cursor:pointer;transition:background .3s,transform .3s;
+  border:2px solid rgba(255,255,255,.35);
+}
+.tag:hover{background:rgba(255,255,255,.45);transform:scale(1.12) translateY(-3px)}
+
+/* TIROS */
+.tiros-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:18px}
+.tiro-card{
+  border-radius:22px;padding:28px 22px;text-align:center;
+  cursor:pointer;transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;
+  box-shadow:0 5px 22px rgba(0,0,0,.1);position:relative;overflow:hidden;
+}
+.tiro-card:nth-child(1){background:linear-gradient(135deg,#ff6b35,#ffb347)}
+.tiro-card:nth-child(2){background:linear-gradient(135deg,#ffd60a,#ff9f1c)}
+.tiro-card:nth-child(3){background:linear-gradient(135deg,#ff006e,#c9184a)}
+.tiro-card:nth-child(4){background:linear-gradient(135deg,#06d6a0,#0cb87c)}
+.tiro-card:hover{transform:translateY(-12px) rotate(3deg);box-shadow:0 22px 54px rgba(0,0,0,.18)}
+.tiro-card:hover .tiro-emoji{animation:bounce .4s ease-in-out infinite}
+.tiro-emoji{font-size:3.4rem;margin-bottom:12px;display:block;transition:transform .3s}
+.tiro-nombre{font-family:'Baloo 2',sans-serif;font-size:1.3rem;font-weight:800;color:#fff;margin-bottom:6px;text-shadow:1px 2px 4px rgba(0,0,0,.2)}
+.tiro-desc{font-size:.9rem;color:rgba(255,255,255,.9);font-weight:600}
+
+/* HISTORIA CARDS */
+.historia-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.historia-card{
+  border-radius:22px;padding:28px 24px;
+  cursor:pointer;transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;
+  box-shadow:0 5px 22px rgba(0,0,0,.09);
+}
+.historia-card:nth-child(1){background:linear-gradient(135deg,#ffe4f0,#ffc2d4);border-top:6px solid #ff006e}
+.historia-card:nth-child(2){background:linear-gradient(135deg,#e8f4ff,#c2dfff);border-top:6px solid #3a86ff}
+.historia-card:nth-child(3){background:linear-gradient(135deg,#fff3d6,#ffe59a);border-top:6px solid #ffd60a}
+.historia-card:hover{transform:translateY(-10px) scale(1.03);box-shadow:0 22px 54px rgba(0,0,0,.16)}
+.historia-card:hover .historia-emoji{animation:spin .8s linear infinite}
+.historia-emoji{font-size:3rem;display:block;margin-bottom:14px}
+.historia-card h3{font-family:'Baloo 2',sans-serif;font-size:1.3rem;margin-bottom:8px;color:#1a1a2e}
+.historia-card p{font-size:.92rem;color:#444;line-height:1.6}
+
+/* QUIZ */
+.quiz-box{
+  background:#fff;border-radius:32px;padding:38px;
+  box-shadow:0 10px 48px rgba(0,0,0,.1);
+  border:4px solid transparent;
+  background-clip:padding-box;
+  position:relative;
+}
+.quiz-box::before{
+  content:'';position:absolute;inset:-4px;border-radius:36px;
+  background:linear-gradient(135deg,#ff6b35,#ff006e,#8338ec,#3a86ff,#06d6a0,#ffd60a);
+  background-size:400% 400%;animation:rainbow 4s ease infinite;z-index:-1;
+}
+.quiz-pregunta{font-family:'Baloo 2',sans-serif;font-size:1.55rem;color:#1a1a2e;margin-bottom:26px;text-align:center;min-height:64px}
+.quiz-progreso{text-align:center;font-size:.95rem;color:#888;margin-bottom:10px;font-weight:700}
+.quiz-opciones{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.quiz-btn{
+  background:#f8f4ff;border:3px solid #d4c5f9;border-radius:18px;
+  padding:16px 14px;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:700;
+  color:#1a1a2e;cursor:pointer;min-height:62px;
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s,background .25s,border-color .25s;
+}
+.quiz-btn:hover:not(:disabled){transform:translateY(-5px) scale(1.04);box-shadow:0 10px 28px rgba(131,56,236,.2);background:#ede8ff;border-color:#8338ec}
+.quiz-btn.correct{background:linear-gradient(135deg,#e8fff4,#c8ffe2);border-color:#06d6a0;color:#027a52;animation:pop .4s}
+.quiz-btn.wrong{background:linear-gradient(135deg,#fff0f3,#ffd6e0);border-color:#ff006e;color:#cc0054}
+.quiz-btn:disabled{cursor:default}
+.quiz-resultado{text-align:center;font-family:'Baloo 2',sans-serif;font-size:1.35rem;margin-top:20px;min-height:42px;font-weight:700;transition:all .3s}
+.quiz-siguiente{
+  display:block;margin:20px auto 0;
+  background:linear-gradient(135deg,#ff6b35,#ff006e);
+  color:#fff;border:none;border-radius:50px;padding:15px 44px;
+  font-family:'Baloo 2',sans-serif;font-size:1.15rem;font-weight:800;
+  cursor:pointer;transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s;
+  box-shadow:0 6px 20px rgba(255,0,110,.35);
+}
+.quiz-siguiente:hover{transform:translateY(-5px) scale(1.07);box-shadow:0 14px 36px rgba(255,0,110,.5)}
+.quiz-score{
+  text-align:center;border-radius:22px;padding:24px;margin-top:22px;
+  background:linear-gradient(135deg,#ff6b35,#ff006e,#8338ec);
+  background-size:300% 300%;animation:rainbow 3s ease infinite;
+  font-family:'Baloo 2',sans-serif;font-size:1.55rem;color:#fff;display:none;
+  animation:pop .5s,rainbow 3s 0.5s ease infinite;
+}
+.score-num{font-size:3.5rem;display:block;text-shadow:3px 3px 8px rgba(0,0,0,.2)}
+
+/* FOOTER */
+footer{
+  background:linear-gradient(135deg,#1a1a2e,#2d1b69,#1a3a6e);
+  color:rgba(255,255,255,.85);text-align:center;padding:56px 20px 48px;
+  margin-top:70px;position:relative;overflow:hidden;
+}
+footer::before{
+  content:'🏐🤾⚽🥅🏆🌈🦁✨';
+  font-size:2rem;position:absolute;top:14px;left:50%;
+  transform:translateX(-50%);opacity:.1;letter-spacing:14px;white-space:nowrap;
+}
+.footer-mascota{font-size:3.5rem;display:block;margin-bottom:16px;animation:bounce 2s ease-in-out infinite;cursor:pointer}
+.footer-mascota:hover{animation:wiggle .4s ease-in-out infinite}
+footer h3{font-family:'Baloo 2',sans-serif;font-size:1.7rem;color:#ffd60a;margin-bottom:10px}
+footer p{font-size:.95rem;margin:4px 0}
+.footer-autor{
+  display:inline-block;
+  background:linear-gradient(135deg,#ff6b35,#ff006e,#8338ec);
+  background-size:300% 300%;animation:rainbow 3s ease infinite;
+  color:#fff;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1.15rem;
+  padding:12px 32px;border-radius:50px;margin:18px 0;cursor:pointer;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;
+  box-shadow:0 6px 20px rgba(255,107,53,.35);
+}
+.footer-autor:hover{transform:scale(1.12) rotate(-2deg);box-shadow:0 14px 36px rgba(255,0,110,.5)}
+.footer-frase{font-style:italic;opacity:.65;margin-top:16px;font-size:1rem}
+
+@media(max-width:560px){
+  .quiz-opciones{grid-template-columns:1fr}
+  .portero-card{flex-direction:column;text-align:center}
+  .paso{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<div class="balls-bg" aria-hidden="true">
+  <span style="top:8%;left:4%;animation-delay:0s">🏐</span>
+  <span style="top:22%;left:88%;animation-delay:1.2s">⭐</span>
+  <span style="top:42%;left:2%;animation-delay:2.5s">🌈</span>
+  <span style="top:60%;left:92%;animation-delay:.7s">✨</span>
+  <span style="top:78%;left:6%;animation-delay:1.8s">🏆</span>
+  <span style="top:15%;left:50%;animation-delay:3s">🤾</span>
+  <span style="top:85%;left:80%;animation-delay:.3s">🥅</span>
+</div>
+
+<div class="confetti-box" id="confetti" aria-hidden="true"></div>
+
+<!-- HERO -->
+<header class="hero" role="banner">
+  <span class="mascota" id="mascota-hero" role="img" aria-label="León mascota animado">🦁</span>
+  <h1>¡Aprende Balonmano!</h1>
+  <span class="hero-badge">🏐 Infografía interactiva para niños 🌈</span>
+</header>
+
+<!-- BURBUJA -->
+<div class="burbuja-section">
+  <div class="burbuja" tabindex="0">
+    <p>¡Hola amig@! Soy <strong>Leo el León</strong> 🦁 y hoy te enseñaré todo sobre el <strong>balonmano</strong>. ¡Es uno de los deportes más emocionantes del mundo! ¿Estás listo para aprender? ⬇️🎉</p>
+  </div>
+</div>
+
+<div class="sep" aria-hidden="true">⬇ ⬇ ⬇</div>
+
+<main>
+
+<!-- IDEA CENTRAL -->
+<section class="seccion" aria-labelledby="idea-h">
+  <h2 class="seccion-titulo" id="idea-h">🥅 ¿Cuál es el objetivo? 🎯</h2>
+  <div class="idea-central" tabindex="0" role="button" aria-label="El objetivo es marcar GOL" onclick="confetti(20)">
+    <div class="gol-text">¡GOL!</div>
+    <p>¡Mete el balón en la portería del equipo contrario! 🤾‍♂️💥</p>
+  </div>
+</section>
+
+<div class="sep">⭐ 🌈 ⭐ 🌈 ⭐</div>
+
+<!-- DATOS CLAVE -->
+<section class="seccion" aria-labelledby="datos-h">
+  <h2 class="seccion-titulo" id="datos-h">📊 Datos clave del balonmano</h2>
+  <div class="datos-grid">
+    <div class="dato-card" tabindex="0" onclick="confetti(8)">
+      <span class="dato-emoji">👥</span>
+      <div class="dato-numero">7</div>
+      <div class="dato-desc">jugadores por equipo</div>
+    </div>
+    <div class="dato-card" tabindex="0" onclick="confetti(8)">
+      <span class="dato-emoji">👟</span>
+      <div class="dato-numero">3</div>
+      <div class="dato-desc">pasos máximo sin botar</div>
+    </div>
+    <div class="dato-card" tabindex="0" onclick="confetti(8)">
+      <span class="dato-emoji">⏱️</span>
+      <div class="dato-numero">30</div>
+      <div class="dato-desc">minutos por tiempo</div>
+    </div>
+    <div class="dato-card" tabindex="0" onclick="confetti(8)">
+      <span class="dato-emoji">📏</span>
+      <div class="dato-numero">6m</div>
+      <div class="dato-desc">zona exclusiva del portero</div>
+    </div>
+  </div>
+</section>
+
+<div class="sep">🏃 🏃 🏃</div>
+
+<!-- PASOS -->
+<section class="seccion" aria-labelledby="pasos-h">
+  <h2 class="seccion-titulo" id="pasos-h">🚀 3 pasos para anotar un gol</h2>
+  <div class="pasos-lista">
+    <div class="paso" tabindex="0">
+      <div class="paso-num">1</div>
+      <div class="paso-contenido">
+        <h3>¡Recibe el pase! 🙌</h3>
+        <p>Agarra el balón con firmeza usando las yemas de los dedos.</p>
+      </div>
+      <span class="paso-emoji">🏐</span>
+    </div>
+    <div class="paso" tabindex="0">
+      <div class="paso-num">2</div>
+      <div class="paso-contenido">
+        <h3>¡Avanza con el balón! 🏃</h3>
+        <p>Puedes dar hasta 3 pasos o botar el balón como en básquetbol.</p>
+      </div>
+      <span class="paso-emoji">💨</span>
+    </div>
+    <div class="paso" tabindex="0">
+      <div class="paso-num">3</div>
+      <div class="paso-contenido">
+        <h3>¡Lanza a portería! 💥</h3>
+        <p>Salta o apoya y lanza con toda tu fuerza buscando el ángulo del arco.</p>
+      </div>
+      <span class="paso-emoji">🥅</span>
+    </div>
+  </div>
+</section>
+
+<div class="sep">🏟️ 🏟️ 🏟️</div>
+
+<!-- CAMPO -->
+<section class="seccion" aria-labelledby="campo-h">
+  <h2 class="seccion-titulo" id="campo-h">🏟️ El campo de juego</h2>
+  <div class="campo-wrapper" tabindex="0" role="img" aria-label="Campo de balonmano: 40m x 20m" onclick="confetti(10)">
+    <svg class="campo-svg" viewBox="0 0 620 350" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="gCampo" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#2ecc71"/>
+          <stop offset="100%" stop-color="#27ae60"/>
+        </linearGradient>
+      </defs>
+      <rect x="20" y="20" width="580" height="310" rx="12" fill="url(#gCampo)" stroke="#1a8a46" stroke-width="3"/>
+      <line x1="310" y1="20" x2="310" y2="330" stroke="rgba(255,255,255,0.7)" stroke-width="2" stroke-dasharray="9,5"/>
+      <circle cx="310" cy="175" r="46" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2"/>
+      <path d="M20,95 Q120,95 120,175 Q120,255 20,255" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.7)" stroke-width="2"/>
+      <path d="M600,95 Q500,95 500,175 Q500,255 600,255" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.7)" stroke-width="2"/>
+      <path d="M20,70 Q165,70 165,175 Q165,280 20,280" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-dasharray="9,5"/>
+      <path d="M600,70 Q455,70 455,175 Q455,280 600,280" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" stroke-dasharray="9,5"/>
+      <!-- Porterías -->
+      <rect x="8" y="148" width="18" height="54" rx="4" fill="#ffd60a" stroke="#f9a825" stroke-width="2.5"/>
+      <rect x="594" y="148" width="18" height="54" rx="4" fill="#ffd60a" stroke="#f9a825" stroke-width="2.5"/>
+      <!-- Puntos 7m -->
+      <circle cx="92" cy="175" r="5" fill="white"/>
+      <circle cx="528" cy="175" r="5" fill="white"/>
+      <!-- Jugadores naranja -->
+      <circle cx="240" cy="130" r="16" fill="#ff6b35" stroke="white" stroke-width="2.5"/>
+      <text x="240" y="136" text-anchor="middle" font-size="15">🤾</text>
+      <circle cx="275" cy="175" r="16" fill="#ff6b35" stroke="white" stroke-width="2.5"/>
+      <text x="275" y="181" text-anchor="middle" font-size="15">🤾</text>
+      <circle cx="240" cy="220" r="16" fill="#ff6b35" stroke="white" stroke-width="2.5"/>
+      <text x="240" y="226" text-anchor="middle" font-size="15">🤾</text>
+      <circle cx="186" cy="152" r="16" fill="#ff6b35" stroke="white" stroke-width="2.5"/>
+      <text x="186" y="158" text-anchor="middle" font-size="15">🤾</text>
+      <circle cx="186" cy="198" r="16" fill="#ff6b35" stroke="white" stroke-width="2.5"/>
+      <text x="186" y="204" text-anchor="middle" font-size="15">🤾</text>
+      <!-- Portero naranja -->
+      <circle cx="50" cy="175" r="18" fill="#8338ec" stroke="white" stroke-width="3"/>
+      <text x="50" y="181" text-anchor="middle" font-size="15">🧤</text>
+      <!-- Jugadores azul -->
+      <circle cx="380" cy="130" r="16" fill="#3a86ff" stroke="white" stroke-width="2.5"/>
+      <text x="380" y="136" text-anchor="middle" font-size="15">🤾</text>
+      <circle cx="345" cy="175" r="16" fill="#3a86ff" stroke="white" stroke-width="2.5"/>
+      <text x="345" y="181" text-anchor="middle" font-size="15">🤾</text>
+      <circle cx="380" cy="220" r="16" fill="#3a86ff" stroke="white" stroke-width="2.5"/>
+      <text x="380" y="226" text-anchor="middle" font-size="15">🤾</text>
+      <circle cx="434" cy="152" r="16" fill="#3a86ff" stroke="white" stroke-width="2.5"/>
+      <text x="434" y="158" text-anchor="middle" font-size="15">🤾</text>
+      <circle cx="434" cy="198" r="16" fill="#3a86ff" stroke="white" stroke-width="2.5"/>
+      <text x="434" y="204" text-anchor="middle" font-size="15">🤾</text>
+      <!-- Portero azul -->
+      <circle cx="570" cy="175" r="18" fill="#ff006e" stroke="white" stroke-width="3"/>
+      <text x="570" y="181" text-anchor="middle" font-size="15">🧤</text>
+      <!-- Balón -->
+      <text x="310" y="182" text-anchor="middle" font-size="20">🏐</text>
+      <!-- Medidas -->
+      <text x="310" y="14" text-anchor="middle" font-size="13" fill="#1a1a2e" font-weight="bold">← 40 metros →</text>
+      <text x="8" y="178" text-anchor="middle" font-size="11" fill="#1a1a2e" font-weight="bold" transform="rotate(-90,8,178)">20m</text>
+      <!-- Leyenda -->
+      <rect x="185" y="308" width="14" height="14" rx="3" fill="#ff6b35"/>
+      <text x="203" y="319" font-size="11" fill="white">Equipo A</text>
+      <rect x="285" y="308" width="14" height="14" rx="3" fill="#3a86ff"/>
+      <text x="303" y="319" font-size="11" fill="white">Equipo B</text>
+      <rect x="380" y="308" width="14" height="14" rx="3" fill="#8338ec"/>
+      <text x="398" y="319" font-size="11" fill="white">Portero</text>
+    </svg>
+    <p class="campo-caption">🔍 ¡Toca el campo para celebrar! El campo mide 40m × 20m 🏟️</p>
+  </div>
+</section>
+
+<div class="sep">🧤 🧤 🧤</div>
+
+<!-- PORTERO -->
+<section class="seccion" aria-labelledby="portero-h">
+  <h2 class="seccion-titulo" id="portero-h">🧤 ¡El héroe del arco!</h2>
+  <div class="portero-card" tabindex="0">
+    <span class="portero-emoji">🧤</span>
+    <div class="portero-info">
+      <h3>El Portero ¡el más valiente!</h3>
+      <p>¡El único que puede tocar el balón con los pies dentro de su zona! Tiene que ser rápido como un rayo ⚡ y valiente como un dragón 🐉. Su jugada más emocionante: ¡parar el penalti desde los 7 metros!</p>
+      <div class="portero-tags">
+        <span class="tag" tabindex="0">⚡ Reflejos</span>
+        <span class="tag" tabindex="0">💪 Fuerza</span>
+        <span class="tag" tabindex="0">🧠 Inteligencia</span>
+        <span class="tag" tabindex="0">❄️ Calma</span>
+        <span class="tag" tabindex="0">🦅 Agilidad</span>
+        <span class="tag" tabindex="0">👁️ Visión</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep">💥 💥 💥</div>
+
+<!-- TIROS -->
+<section class="seccion" aria-labelledby="tiros-h">
+  <h2 class="seccion-titulo" id="tiros-h">🎯 Tipos de lanzamiento</h2>
+  <div class="tiros-grid">
+    <div class="tiro-card" tabindex="0">
+      <span class="tiro-emoji">🦅</span>
+      <div class="tiro-nombre">Suspensión</div>
+      <div class="tiro-desc">Saltar y lanzar en el aire ¡por encima de la defensa!</div>
+    </div>
+    <div class="tiro-card" tabindex="0">
+      <span class="tiro-emoji">🏃</span>
+      <div class="tiro-nombre">Salto</div>
+      <div class="tiro-desc">Saltar hacia adelante para ganar distancia y altura</div>
+    </div>
+    <div class="tiro-card" tabindex="0">
+      <span class="tiro-emoji">🎭</span>
+      <div class="tiro-nombre">Apoyo</div>
+      <div class="tiro-desc">Un pie en el suelo y puedes fintar antes de disparar</div>
+    </div>
+    <div class="tiro-card" tabindex="0">
+      <span class="tiro-emoji">😲</span>
+      <div class="tiro-nombre">Cadera</div>
+      <div class="tiro-desc">¡Sorprende ocultando el balón y lanzando desde abajo!</div>
+    </div>
+  </div>
+</section>
+
+<div class="sep">📚 🌍 📚</div>
+
+<!-- HISTORIA BREVE -->
+<section class="seccion" aria-labelledby="historia-h">
+  <h2 class="seccion-titulo" id="historia-h">📚 Un poco de historia</h2>
+  <div class="historia-grid">
+    <div class="historia-card" tabindex="0">
+      <span class="historia-emoji">🏛️</span>
+      <h3>Orígenes antiguos</h3>
+      <p>¡Hay juegos parecidos al balonmano desde la Antigua Grecia y Roma! Pero el balonmano moderno nació en el norte de Europa hacia 1900.</p>
+    </div>
+    <div class="historia-card" tabindex="0">
+      <span class="historia-emoji">🏅</span>
+      <h3>Juegos Olímpicos</h3>
+      <p>En 1936 el balonmano entró a los Juegos Olímpicos de Berlín. ¡Desde entonces es uno de los deportes más vistos del mundo!</p>
+    </div>
+    <div class="historia-card" tabindex="0">
+      <span class="historia-emoji">🌍</span>
+      <h3>Hoy en el mundo</h3>
+      <p>La Federación Internacional IHF se fundó en 1946. Hoy más de 180 países juegan balonmano. ¡Europa es el corazón del deporte!</p>
+    </div>
+  </div>
+</section>
+
+<div class="sep">🎮 🎮 🎮</div>
+
+<!-- QUIZ -->
+<section class="seccion" aria-labelledby="quiz-h">
+  <h2 class="seccion-titulo" id="quiz-h">🎮 ¡Pon a prueba lo que aprendiste!</h2>
+  <div class="quiz-box">
+    <div class="quiz-progreso" id="qprog" aria-live="polite">Pregunta 1 de 5</div>
+    <div class="quiz-pregunta" id="qpreg" aria-live="polite"></div>
+    <div class="quiz-opciones" id="qopc" role="group" aria-label="Opciones"></div>
+    <div class="quiz-resultado" id="qres" aria-live="assertive" role="status"></div>
+    <button class="quiz-siguiente" id="qsig" style="display:none" onclick="nextQ()">¡Siguiente! ➡️</button>
+    <div class="quiz-score" id="qscore" role="status" aria-live="polite">
+      <span class="score-num" id="snum"></span>
+      <span id="smsg"></span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+  <span class="footer-mascota" id="fmascota" onclick="confetti(15)">🦁</span>
+  <h3>¡Sigue practicando! 🏆</h3>
+  <p>El balonmano te hace más rápido, más fuerte y mejor en equipo ✨</p>
+  <br>
+  <span class="footer-autor" tabindex="0">✏️ Creado por: Nikoll Yauri Mendoza</span>
+  <p style="margin-top:14px;opacity:.6;font-size:.85rem">Basado en la infografía de EL MUNDO · F.A. Anguís &amp; Carolina G. Miranda</p>
+  <p style="margin-top:4px;opacity:.5;font-size:.82rem">Historia basada en Stanford OVAL Lab · IHF · EHF · 2025</p>
+  <p class="footer-frase">🌈 "El deporte es el idioma universal del juego." 🌍</p>
+</footer>
+
+<script>
+const qs=[
+  {q:"🤔 ¿Cuántos jugadores tiene cada equipo de balonmano?",o:["5 jugadores","7 jugadores","9 jugadores","11 jugadores"],c:1,ok:"🎉 ¡Correcto! ¡7 jugadores incluyendo el portero!",mal:"❌ ¡Son 7 jugadores! Incluyendo el portero."},
+  {q:"⏱️ ¿Cuántos minutos dura cada tiempo del partido?",o:["20 minutos","25 minutos","30 minutos","45 minutos"],c:2,ok:"🏆 ¡Genial! ¡30 minutos por tiempo, 60 en total!",mal:"❌ Son 30 minutos por tiempo. ¡Anótalo!"},
+  {q:"👟 ¿Cuántos pasos máximo puedes dar con el balón sin botarlo?",o:["1 paso","2 pasos","3 pasos","4 pasos"],c:2,ok:"⭐ ¡Perfecto! ¡3 pasos o puedes botar el balón!",mal:"❌ ¡Son 3 pasos! Después debes botar o pasar."},
+  {q:"🧤 ¿Desde cuántos metros se lanza el penalti?",o:["5 metros","6 metros","7 metros","9 metros"],c:2,ok:"🎯 ¡Increíble! ¡El penalti es desde los 7 metros!",mal:"❌ Son 7 metros. La zona del portero mide 6m."},
+  {q:"📏 ¿Cuánto mide de largo el campo de balonmano?",o:["20 metros","30 metros","40 metros","50 metros"],c:2,ok:"🌈 ¡Súper! ¡El campo mide 40 metros de largo!",mal:"❌ ¡El campo mide 40 metros! Recuérdalo."}
+];
+let qi=0,pts=0,done=false;
+function loadQ(){
+  done=false;
+  const p=qs[qi];
+  document.getElementById('qprog').textContent=`Pregunta ${qi+1} de ${qs.length}`;
+  document.getElementById('qpreg').textContent=p.q;
+  document.getElementById('qres').textContent='';
+  document.getElementById('qres').style.color='';
+  document.getElementById('qsig').style.display='none';
+  const c=document.getElementById('qopc');c.innerHTML='';
+  p.o.forEach((op,i)=>{
+    const b=document.createElement('button');
+    b.className='quiz-btn';b.textContent=op;
+    b.setAttribute('aria-label',op);
+    b.addEventListener('click',()=>answer(i,b));
+    c.appendChild(b);
+  });
+}
+function answer(idx,btn){
+  if(done)return;done=true;
+  const p=qs[qi];
+  document.querySelectorAll('.quiz-btn').forEach(b=>b.disabled=true);
+  if(idx===p.c){btn.classList.add('correct');document.getElementById('qres').textContent=p.ok;document.getElementById('qres').style.color='#027a52';pts++;confetti(14);}
+  else{btn.classList.add('wrong');document.querySelectorAll('.quiz-btn')[p.c].classList.add('correct');document.getElementById('qres').textContent=p.mal;document.getElementById('qres').style.color='#cc0054';}
+  const s=document.getElementById('qsig');s.style.display='block';
+  if(qi===qs.length-1)s.textContent='¡Ver mi resultado! 🏆';
+}
+function nextQ(){
+  qi++;
+  if(qi>=qs.length)showResult();else loadQ();
+}
+function showResult(){
+  document.getElementById('qopc').innerHTML='';
+  document.getElementById('qpreg').textContent='¡Quiz terminado! 🎉';
+  document.getElementById('qres').textContent='';
+  document.getElementById('qsig').style.display='none';
+  document.getElementById('qprog').textContent='¡Resultado final!';
+  const sc=document.getElementById('qscore');sc.style.display='block';
+  document.getElementById('snum').textContent=`${pts}/${qs.length} ⭐`;
+  let msg=pts===qs.length?'¡Eres un CAMPEÓN del balonmano! 🏆🦁🌈':pts>=3?'¡Muy bien! ¡Sigue practicando! 💪🚀':'¡Sigue leyendo y lo lograrás! 📚🤾';
+  document.getElementById('smsg').textContent=msg;
+  if(pts===qs.length)confetti(40);else confetti(12);
+}
+function confetti(n=12){
+  const cont=document.getElementById('confetti');
+  const em=['🎉','⭐','🏆','🎊','✨','🏐','🤾','🥅','🌈','💥','🦁','🔥'];
+  for(let i=0;i<n;i++){
+    setTimeout(()=>{
+      const el=document.createElement('span');
+      el.className='cp';
+      el.textContent=em[Math.floor(Math.random()*em.length)];
+      el.style.left=Math.random()*100+'vw';
+      el.style.fontSize=(1.2+Math.random())+'rem';
+      el.style.animationDuration=(.8+Math.random()*.7)+'s';
+      el.style.animationDelay=(Math.random()*.25)+'s';
+      cont.appendChild(el);
+      el.addEventListener('animationend',()=>el.remove());
+    },i*55);
+  }
+}
+document.getElementById('mascota-hero').addEventListener('click',()=>confetti(15));
+loadQ();
+</script>
+</body>
+</html>
